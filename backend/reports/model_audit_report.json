@@ -1,0 +1,392 @@
+{
+  "before_metrics": {
+    "accuracy": 0.3893,
+    "macro_f1": 0.3296,
+    "balanced_accuracy": 0.3571,
+    "buy_f1": 0.4071,
+    "hold_f1": 0.5015,
+    "sell_f1": 0.0803,
+    "high_confidence_accuracy": 0.4972
+  },
+  "after_metrics": {
+    "algorithm": "random_forest",
+    "model_name": "Random Forest (Optuna + Calibrated)",
+    "accuracy": 0.56,
+    "balanced_accuracy": 0.5653,
+    "macro_f1": 0.5594,
+    "f1_score": 0.5582,
+    "f1_sell": 0.5758,
+    "f1_hold": 0.0,
+    "f1_buy": 0.5429,
+    "high_confidence_accuracy": 0.559,
+    "coverage": 0.7227,
+    "composite_score": 0.5596,
+    "hyperparameters": {
+      "n_estimators": 311,
+      "max_depth": 11,
+      "min_samples_split": 4,
+      "min_samples_leaf": 5,
+      "max_features": "log2"
+    }
+  },
+  "target_audit": {
+    "stats": {
+      "count": 4960,
+      "mean": 0.5123689550461549,
+      "std": 4.849656217524784,
+      "median": 0.4460809427796669,
+      "min": -22.747449297557694,
+      "max": 44.12782296084604,
+      "p10": -4.806735657112113,
+      "p25": -2.0664763725945203,
+      "p75": 2.8034590653930294,
+      "p90": 5.733382914471926
+    },
+    "strategies": {
+      "Strategy A (Fixed +-1.5%)": {
+        "SELL": 1479,
+        "HOLD": 1627,
+        "BUY": 1854,
+        "SELL_%": 29.82,
+        "HOLD_%": 32.8,
+        "BUY_%": 37.38
+      },
+      "Strategy B (Volatility Scaled 0.5)": {
+        "SELL": 1315,
+        "HOLD": 1941,
+        "BUY": 1694,
+        "SELL_%": 26.57,
+        "HOLD_%": 39.21,
+        "BUY_%": 34.22
+      },
+      "Strategy C1 (Quantiles 30/40/30)": {
+        "SELL": 1488,
+        "HOLD": 1984,
+        "BUY": 1488,
+        "SELL_%": 30.0,
+        "HOLD_%": 40.0,
+        "BUY_%": 30.0
+      },
+      "Strategy C2 (Quantiles 25/50/25)": {
+        "SELL": 1240,
+        "HOLD": 2480,
+        "BUY": 1240,
+        "SELL_%": 25.0,
+        "HOLD_%": 50.0,
+        "BUY_%": 25.0
+      }
+    }
+  },
+  "benchmark": [
+    {
+      "algorithm": "catboost",
+      "model_name": "CatBoost (Optuna + Calibrated)",
+      "accuracy": 0.544,
+      "balanced_accuracy": 0.5537,
+      "macro_f1": 0.5393,
+      "f1_score": 0.536,
+      "f1_sell": 0.586,
+      "f1_hold": 0.0,
+      "f1_buy": 0.4926,
+      "high_confidence_accuracy": 0.573,
+      "coverage": 0.7493,
+      "composite_score": 0.5409,
+      "hyperparameters": {
+        "iterations": 202,
+        "depth": 4,
+        "learning_rate": 0.14958670405227448,
+        "l2_leaf_reg": 6.0317432773974495,
+        "random_strength": 4.715855026689056
+      }
+    },
+    {
+      "algorithm": "lightgbm",
+      "model_name": "LightGBM (Optuna + Calibrated)",
+      "accuracy": 0.5453,
+      "balanced_accuracy": 0.557,
+      "macro_f1": 0.5376,
+      "f1_score": 0.5335,
+      "f1_sell": 0.5974,
+      "f1_hold": 0.0,
+      "f1_buy": 0.4778,
+      "high_confidence_accuracy": 0.5547,
+      "coverage": 0.8293,
+      "composite_score": 0.5403,
+      "hyperparameters": {
+        "n_estimators": 298,
+        "max_depth": 4,
+        "num_leaves": 22,
+        "learning_rate": 0.017692366838173795,
+        "min_child_samples": 18,
+        "colsample_bytree": 0.7204322228018015,
+        "subsample": 0.8545606671159315
+      }
+    },
+    {
+      "algorithm": "xgboost",
+      "model_name": "XGBoost (Optuna + Calibrated)",
+      "accuracy": 0.548,
+      "balanced_accuracy": 0.561,
+      "macro_f1": 0.5379,
+      "f1_score": 0.5331,
+      "f1_sell": 0.6063,
+      "f1_hold": 0.0,
+      "f1_buy": 0.4695,
+      "high_confidence_accuracy": 0.567,
+      "coverage": 0.8253,
+      "composite_score": 0.5414,
+      "hyperparameters": {
+        "n_estimators": 319,
+        "max_depth": 4,
+        "learning_rate": 0.055103027892018035,
+        "colsample_bytree": 0.981635950311564,
+        "subsample": 0.9381276912021559,
+        "min_child_weight": 1,
+        "reg_alpha": 0.015656143813476967,
+        "reg_lambda": 0.0018099728206389712
+      }
+    },
+    {
+      "algorithm": "random_forest",
+      "model_name": "Random Forest (Optuna + Calibrated)",
+      "accuracy": 0.56,
+      "balanced_accuracy": 0.5653,
+      "macro_f1": 0.5594,
+      "f1_score": 0.5582,
+      "f1_sell": 0.5758,
+      "f1_hold": 0.0,
+      "f1_buy": 0.5429,
+      "high_confidence_accuracy": 0.559,
+      "coverage": 0.7227,
+      "composite_score": 0.5596,
+      "hyperparameters": {
+        "n_estimators": 311,
+        "max_depth": 11,
+        "min_samples_split": 4,
+        "min_samples_leaf": 5,
+        "max_features": "log2"
+      }
+    }
+  ],
+  "threshold_evaluations": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.56,
+      "coverage": 1.0,
+      "count": 750,
+      "macro_f1": 0.5594,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.5221,
+      "sell_recall": 0.6418
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.559,
+      "coverage": 0.7227,
+      "count": 542,
+      "macro_f1": 0.5576,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.5285,
+      "sell_recall": 0.6498
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.5739,
+      "coverage": 0.388,
+      "count": 291,
+      "macro_f1": 0.5669,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.5455,
+      "sell_recall": 0.7234
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.5714,
+      "coverage": 0.1587,
+      "count": 119,
+      "macro_f1": 0.5499,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.5341,
+      "sell_recall": 0.8246
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.5417,
+      "coverage": 0.032,
+      "count": 24,
+      "macro_f1": 0.4198,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.5455,
+      "sell_recall": 0.9231
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.0,
+      "coverage": 0.0,
+      "count": 0,
+      "macro_f1": 0.0,
+      "buy_precision": 0.0,
+      "buy_recall": 0.0,
+      "sell_precision": 0.0,
+      "sell_recall": 0.0
+    }
+  ],
+  "walk_forward": {
+    "folds": [
+      {
+        "fold": 1,
+        "accuracy": 0.26756756756756755,
+        "balanced_accuracy": 0.31706727354799663,
+        "macro_f1": 0.1885415225320202,
+        "sell_f1": 0.3981264637002342,
+        "hold_f1": 0.11081794195250659,
+        "buy_f1": 0.05668016194331984
+      },
+      {
+        "fold": 2,
+        "accuracy": 0.37567567567567567,
+        "balanced_accuracy": 0.32522357399996643,
+        "macro_f1": 0.2491854485253788,
+        "sell_f1": 0.5380493033226152,
+        "hold_f1": 0.08450704225352113,
+        "buy_f1": 0.125
+      },
+      {
+        "fold": 3,
+        "accuracy": 0.2693333333333333,
+        "balanced_accuracy": 0.3293414353797008,
+        "macro_f1": 0.22142874225972364,
+        "sell_f1": 0.36829268292682926,
+        "hold_f1": 0.11214953271028037,
+        "buy_f1": 0.18384401114206128
+      }
+    ],
+    "mean_accuracy": 0.3042,
+    "std_accuracy": 0.0506,
+    "mean_macro_f1": 0.2197,
+    "std_macro_f1": 0.0248,
+    "mean_sell_f1": 0.4348,
+    "std_sell_f1": 0.074
+  },
+  "backtest": {
+    "cumulative_return_strategy": 8.75,
+    "cumulative_return_buy_hold": 60.95,
+    "annualized_return_strategy": 2.86,
+    "annualized_return_buy_hold": 17.34,
+    "volatility_strategy": 23.45,
+    "volatility_buy_hold": 37.05,
+    "sharpe_ratio_strategy": 0.122,
+    "sharpe_ratio_buy_hold": 0.468,
+    "max_drawdown_strategy": -28.13,
+    "max_drawdown_buy_hold": -39.3,
+    "total_trades": 122,
+    "win_rate": 24.59,
+    "avg_return_per_trade": 0.046,
+    "transaction_cost_pct": 0.1
+  },
+  "per_ticker": [
+    {
+      "ticker": "AAPL",
+      "accuracy": 52.0,
+      "macro_f1": 51.79,
+      "buy_f1": 0.0,
+      "hold_f1": 55.0,
+      "sell_f1": 48.57
+    },
+    {
+      "ticker": "MSFT",
+      "accuracy": 46.67,
+      "macro_f1": 45.89,
+      "buy_f1": 0.0,
+      "hold_f1": 39.39,
+      "sell_f1": 52.38
+    },
+    {
+      "ticker": "NVDA",
+      "accuracy": 61.33,
+      "macro_f1": 61.08,
+      "buy_f1": 0.0,
+      "hold_f1": 57.97,
+      "sell_f1": 64.2
+    },
+    {
+      "ticker": "AMZN",
+      "accuracy": 62.67,
+      "macro_f1": 62.5,
+      "buy_f1": 0.0,
+      "hold_f1": 60.0,
+      "sell_f1": 65.0
+    },
+    {
+      "ticker": "GOOGL",
+      "accuracy": 54.67,
+      "macro_f1": 54.66,
+      "buy_f1": 0.0,
+      "hold_f1": 54.05,
+      "sell_f1": 55.26
+    },
+    {
+      "ticker": "META",
+      "accuracy": 70.67,
+      "macro_f1": 70.54,
+      "buy_f1": 0.0,
+      "hold_f1": 68.57,
+      "sell_f1": 72.5
+    },
+    {
+      "ticker": "TSLA",
+      "accuracy": 56.0,
+      "macro_f1": 55.72,
+      "buy_f1": 0.0,
+      "hold_f1": 59.26,
+      "sell_f1": 52.17
+    },
+    {
+      "ticker": "JPM",
+      "accuracy": 52.0,
+      "macro_f1": 51.92,
+      "buy_f1": 0.0,
+      "hold_f1": 50.0,
+      "sell_f1": 53.85
+    },
+    {
+      "ticker": "V",
+      "accuracy": 57.33,
+      "macro_f1": 57.14,
+      "buy_f1": 0.0,
+      "hold_f1": 54.29,
+      "sell_f1": 60.0
+    },
+    {
+      "ticker": "SPY",
+      "accuracy": 46.67,
+      "macro_f1": 46.43,
+      "buy_f1": 0.0,
+      "hold_f1": 42.86,
+      "sell_f1": 50.0
+    }
+  ],
+  "per_regime": [
+    {
+      "regime": "LOW_VOLATILITY",
+      "sample_count": 320,
+      "accuracy": 51.56,
+      "macro_f1": 44.09,
+      "buy_f1": 0.0,
+      "sell_f1": 64.53
+    },
+    {
+      "regime": "SIDEWAYS",
+      "sample_count": 430,
+      "accuracy": 59.3,
+      "macro_f1": 57.48,
+      "buy_f1": 0.0,
+      "sell_f1": 48.68
+    }
+  ]
+}

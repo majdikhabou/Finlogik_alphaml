@@ -1,0 +1,20 @@
+{
+  "features": [
+    "rsi",
+    "macd",
+    "macd_signal",
+    "macd_diff",
+    "sma_20",
+    "sma_50",
+    "ema_12",
+    "ema_26",
+    "bb_upper",
+    "bb_lower",
+    "bb_width",
+    "atr",
+    "adx",
+    "vwap",
+    "volatility",
+    "momentum"
+  ]
+}

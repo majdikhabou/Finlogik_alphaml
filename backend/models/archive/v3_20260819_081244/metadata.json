@@ -1,0 +1,23 @@
+{
+  "model_version": "2.0.0",
+  "algorithm": "XGBoost Classifier (Gradient Boosted Trees)",
+  "algorithm_code": "xgboost",
+  "training_date": "2026-08-12 11:15:57",
+  "horizon_days": 5,
+  "threshold_percent": 1.5,
+  "accuracy": 0.3636,
+  "f1_score": 0.3159,
+  "precision": 0.3523,
+  "recall": 0.3636,
+  "train_samples": 394,
+  "test_samples": 99,
+  "tickers_trained": [
+    "AAPL",
+    "MSFT"
+  ],
+  "classes": [
+    "SELL",
+    "HOLD",
+    "BUY"
+  ]
+}
